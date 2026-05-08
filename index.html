@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LNG Growth — Página de Vendas</title>
+  <meta name="description" content="Página de vendas responsiva para apresentar uma oferta digital com prova social, benefícios, bônus, garantia e chamada para ação.">
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0f1d33;
+      --text: #f7fbff;
+      --muted: #b7c7da;
+      --primary: #38d996;
+      --accent: #ffd166;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+      --radius: 24px;
+      --max: 1120px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56, 217, 150, .22), transparent 34rem),
+        radial-gradient(circle at top right, rgba(255, 209, 102, .18), transparent 30rem),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(7, 17, 31, .82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      font-size: 1.2rem;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 28px rgba(56, 217, 150, .28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), #8affc7);
+      color: #06131f;
+      font-weight: 900;
+      box-shadow: 0 16px 34px rgba(56, 217, 150, .25);
+      transition: transform .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(56, 217, 150, .34);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, .08);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+    }
+
+    .hero {
+      padding: 86px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(255, 255, 255, .06);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(2.65rem, 7vw, 5.6rem);
+      line-height: .92;
+      letter-spacing: -.075em;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.02;
+      letter-spacing: -.06em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 34px 0 24px;
+    }
+
+    .microcopy {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .offer-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .05));
+      box-shadow: var(--shadow);
+    }
+
+    .offer-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(56, 217, 150, .24);
+      filter: blur(8px);
+    }
+
+    .dashboard {
+      position: relative;
+      padding: 24px;
+      border-radius: 22px;
+      background: #081525;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .chart {
+      height: 210px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+
+    .bar {
+      flex: 1;
+      min-width: 18px;
+      border-radius: 999px 999px 8px 8px;
+      background: linear-gradient(180deg, var(--primary), #1b8158);
+    }
+
+    .bar:nth-child(1) { height: 34%; }
+    .bar:nth-child(2) { height: 48%; }
+    .bar:nth-child(3) { height: 42%; }
+    .bar:nth-child(4) { height: 65%; }
+    .bar:nth-child(5) { height: 78%; background: linear-gradient(180deg, var(--accent), #b7831f); }
+    .bar:nth-child(6) { height: 88%; }
+    .bar:nth-child(7) { height: 96%; }
+
+    .floating-card {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(56, 217, 150, .14);
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p, .list li, .testimonial p, .faq p {
+      color: var(--muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+      padding: 0;
+      margin: 24px 0 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .check {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #07111f;
+      background: var(--primary);
+      font-weight: 900;
+    }
+
+    .pricing {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(145deg, #10233e, #081525);
+    }
+
+    .badge {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, .14);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .price-old {
+      margin: 12px 0 0;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price {
+      margin: 0 0 10px;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -.07em;
+      font-weight: 950;
+    }
+
+    .price small {
+      font-size: 1.3rem;
+      letter-spacing: 0;
+    }
+
+    .guarantee {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(56, 217, 150, .1);
+      text-align: left;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testimonial strong {
+      display: block;
+      margin-top: 16px;
+    }
+
+    .stars {
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .faq h3 {
+      margin-bottom: 8px;
+    }
+
+    .final-cta {
+      padding: 78px 0;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(56, 217, 150, .18), rgba(255, 209, 102, .1));
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split,
+      .cards,
+      .testimonials,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#topo" aria-label="LNG Growth">
+        <span class="brand-mark">L</span>
+        <span>LNG Growth</span>
+      </a>
+      <div class="nav-links" aria-label="Links de navegação">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#preco">Oferta</a>
+      </div>
+      <a class="btn" href="#preco">Quero vender mais</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🔥 Método prático para acelerar suas vendas</span>
+          <h1>Transforme visitantes em clientes todos os dias.</h1>
+          <p class="lead">Uma página de vendas completa, persuasiva e responsiva para apresentar sua oferta com clareza, capturar a atenção do público e aumentar conversões sem depender de textos improvisados.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#preco">Garantir minha oferta agora</a>
+            <a class="btn secondary" href="#conteudo">Ver o que está incluso</a>
+          </div>
+          <p class="microcopy">Compra segura • Acesso imediato • Garantia incondicional de 7 dias</p>
+          <div class="stats" aria-label="Indicadores de resultado">
+            <div class="stat"><strong>3x</strong><span>mais clareza na oferta</span></div>
+            <div class="stat"><strong>24h</strong><span>para colocar no ar</span></div>
+            <div class="stat"><strong>100%</strong><span>adaptada ao celular</span></div>
+          </div>
+        </div>
+
+        <aside class="offer-card" aria-label="Prévia de desempenho da oferta">
+          <div class="dashboard">
+            <div class="dash-header">
+              <strong>Funil de Vendas</strong>
+              <span>Conversões +42%</span>
+            </div>
+            <div class="chart" aria-hidden="true">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+            <div class="floating-card">
+              <strong>Oferta pronta para converter</strong>
+              <p class="microcopy">Headline, promessa, benefícios, prova social, garantia e chamada para ação em uma estrutura única.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Projetada para quem precisa vender com confiança.</h2>
+          <p>Use uma estrutura direta para explicar valor, eliminar dúvidas e conduzir o visitante até a decisão de compra.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Mensagem clara</h3>
+            <p>Organize sua promessa, diferenciais e transformação para que o cliente entenda rapidamente por que comprar.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Conversão rápida</h3>
+            <p>Blocos de prova, benefícios e urgência reduzem objeções e deixam a próxima ação evidente.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📱</div>
+            <h3>Layout responsivo</h3>
+            <p>Experiência otimizada para desktop, tablet e celular, com botões visíveis e leitura confortável.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudo" class="section">
+      <div class="container split">
+        <div class="panel">
+          <span class="badge">O que você recebe</span>
+          <h2>Uma estrutura completa para apresentar sua oferta.</h2>
+          <p class="lead">A página já vem com todos os blocos essenciais de uma venda online, pronta para personalizar com seu produto, preço e link de checkout.</p>
+        </div>
+        <div class="panel">
+          <ul class="list">
+            <li><span class="check">✓</span><span><strong>Hero section persuasiva</strong><br>Headline forte, promessa clara e CTA principal acima da dobra.</span></li>
+            <li><span class="check">✓</span><span><strong>Blocos de benefícios</strong><br>Explique os ganhos reais de forma simples, visual e orientada à decisão.</span></li>
+            <li><span class="check">✓</span><span><strong>Oferta e preço</strong><br>Apresente bônus, garantia, economia e botão de compra com destaque.</span></li>
+            <li><span class="check">✓</span><span><strong>Depoimentos e FAQ</strong><br>Adicione prova social e responda às principais objeções antes do checkout.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Quem ajusta a oferta vende com mais segurança.</h2>
+          <p>Depoimentos modelo para você substituir por histórias reais dos seus clientes.</p>
+        </div>
+        <div class="testimonials">
+          <article class="card testimonial">
+            <div class="stars">★★★★★</div>
+            <p>“Consegui explicar meu produto em poucos minutos e meus clientes passaram a perguntar menos antes de comprar.”</p>
+            <strong>Marina Alves</strong>
+            <span class="microcopy">Mentora de negócios</span>
+          </article>
+          <article class="card testimonial">
+            <div class="stars">★★★★★</div>
+            <p>“A estrutura ficou profissional no celular e ajudou a aumentar os cliques para o checkout.”</p>
+            <strong>Rafael Costa</strong>
+            <span class="microcopy">Infoprodutor</span>
+          </article>
+          <article class="card testimonial">
+            <div class="stars">★★★★★</div>
+            <p>“Eu só troquei os textos, coloquei meu link e publiquei. Foi o caminho mais simples para lançar minha oferta.”</p>
+            <strong>Bianca Lima</strong>
+            <span class="microcopy">Consultora</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preco" class="section">
+      <div class="container split">
+        <div class="panel pricing">
+          <span class="badge">Oferta especial de lançamento</span>
+          <h2>Comece hoje com uma página pronta para vender.</h2>
+          <p class="price-old">De R$ 497</p>
+          <p class="price"><small>R$</small>197</p>
+          <p class="microcopy">Pagamento único • Sem mensalidades • Acesso imediato</p>
+          <a class="btn" href="https://example.com/checkout" aria-label="Comprar agora">Comprar agora</a>
+          <div class="guarantee">
+            <span class="card-icon" aria-hidden="true">🛡️</span>
+            <p><strong>Garantia de 7 dias.</strong><br>Se a página não ajudar você a comunicar melhor sua oferta, solicite reembolso dentro do prazo.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Bônus inclusos</h2>
+          <ul class="list">
+            <li><span class="check">✓</span><span>Checklist de publicação para revisar textos, botões e links antes de anunciar.</span></li>
+            <li><span class="check">✓</span><span>Modelo de copy para adaptar a promessa, dores, benefícios e urgência da sua oferta.</span></li>
+            <li><span class="check">✓</span><span>Seção de perguntas frequentes para reduzir objeções no momento da decisão.</span></li>
+            <li><span class="check">✓</span><span>Design moderno com HTML e CSS em arquivo único para facilitar edição e hospedagem.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Perguntas frequentes</h2>
+          <p>Respostas rápidas para ajudar o visitante a decidir sem fricção.</p>
+        </div>
+        <div class="faq-grid">
+          <article class="card faq">
+            <h3>Posso personalizar os textos?</h3>
+            <p>Sim. Todos os textos, preço, depoimentos e links podem ser alterados diretamente no arquivo HTML.</p>
+          </article>
+          <article class="card faq">
+            <h3>Funciona em celular?</h3>
+            <p>Sim. A página usa layout responsivo para manter a leitura e os botões de ação bem apresentados em telas menores.</p>
+          </article>
+          <article class="card faq">
+            <h3>Preciso instalar algo?</h3>
+            <p>Não. Basta hospedar o arquivo em qualquer serviço estático ou abrir localmente para editar.</p>
+          </article>
+          <article class="card faq">
+            <h3>Como conecto ao checkout?</h3>
+            <p>Troque o link do botão “Comprar agora” pelo endereço real do seu checkout ou formulário de pagamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>Pronto para publicar uma oferta mais convincente?</h2>
+        <p class="lead" style="margin-inline: auto;">Clique no botão abaixo, personalize os detalhes da sua oferta e coloque sua página no ar.</p>
+        <a class="btn" href="#preco">Quero minha página de vendas</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 LNG Growth. Página modelo para fins comerciais. Substitua dados, preço e checkout antes de publicar.</p>
+    </div>
+  </footer>
+</body>
+</html>
